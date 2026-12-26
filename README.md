@@ -73,3 +73,7 @@ Then open http://localhost:8000 in a browser. The model was trained in Python, a
 ## Author
 
 Alima Omarova, Khazar University, 2026
+
+
+https://alima-khr.github.io/Mail_guard/app/
+Open using this link
