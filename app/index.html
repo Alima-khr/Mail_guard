@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mail Guard app</title>
-<meta name="claude:search" content="A phishing email checker. Paste a whole email, and the page shows at once Phishing, Suspicious or Safe with a risk score, the reasons and the highlighted words. It also compares two versions of the model. Dark blue header, white form, large coloured verdict panel.">
+<title>Mail Guard</title>
+<meta name="description" content="Mail Guard: a phishing email checker">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -161,14 +161,6 @@ $("clear").addEventListener("click", () => {
   reset();
   $("email").focus();
 });
-
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ email: $("email").value }));
-const start = (data) => {
-  $("email").value = data?.email ?? "";
-  show();
-};
-hot?.ready ? hot.ready(start) : start(hot?.data);
 
 fetch("model.json").then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((raw) => {
   models = { now: prepareModel(raw.new), before: prepareModel(raw.old), skip: new Set(raw.skip) };
