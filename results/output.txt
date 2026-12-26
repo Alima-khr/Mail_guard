@@ -1,0 +1,32 @@
+Human emails: train 7259 test 1815
+AI emails:    train 5751 test 5751
+
+Experiments 1 and 2 (trained on human emails only)
+              model test emails  accuracy  precision  recall    f1  false_alarms
+        Naive Bayes       human     0.988      0.990   0.986 0.988         0.010
+        Naive Bayes          AI     0.807      0.905   0.703 0.791         0.080
+Logistic Regression       human     0.981      0.998   0.965 0.981         0.002
+Logistic Regression          AI     0.802      0.986   0.629 0.768         0.009
+
+Experiment 3 (Logistic Regression)
+ AI emails added  human recall  human false alarms  AI recall  AI false alarms  AI f1
+               0         0.965               0.002      0.629            0.009  0.768
+              50         0.965               0.002      0.691            0.012  0.812
+             100         0.968               0.002      0.732            0.020  0.837
+             250         0.968               0.002      0.794            0.023  0.875
+             500         0.971               0.002      0.833            0.017  0.901
+            1000         0.970               0.003      0.891            0.016  0.935
+            2000         0.968               0.004      0.935            0.016  0.959
+
+Top phishing words (human emails only): account, dear, money, bank, email, security, click, mr, funds, org, country, payment
+Top safe words (human emails only): pm, com, list, url, just, think, users, group, subject, mailing, like, energy
+
+Top phishing words (human + 2000 AI emails): account, document, money, dear, bank, update, security, email, link, download, payment, click
+Top safe words (human + 2000 AI emails): pm, list, url, com, users, week, friday, mailing, subject, like, discuss, group
+
+Saved the charts and the model in the folder 'results'
+                human recall        AI recall       
+                        mean    std      mean    std
+AI emails added                                     
+0                      0.973  0.002     0.633  0.006
+2000                   0.973  0.003     0.925  0.010

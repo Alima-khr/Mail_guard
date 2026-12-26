@@ -1,0 +1,5 @@
+model,test emails,accuracy,precision,recall,f1,false_alarms
+Naive Bayes,human,0.9879,0.99,0.9857,0.9879,0.0099
+Naive Bayes,AI,0.8066,0.9051,0.7028,0.7912,0.0803
+Logistic Regression,human,0.9813,0.9977,0.9648,0.981,0.0022
+Logistic Regression,AI,0.8023,0.9864,0.6294,0.7685,0.0094

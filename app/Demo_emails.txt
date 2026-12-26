@@ -1,0 +1,78 @@
+﻿MAIL GUARD: DEMO EMAILS
+
+Copy one email (without the line with the number) and paste it into the app.
+
+==================== EMAIL 1 ====================
+
+Email termination notice
+Dear User,
+
+Your e-mail will expire soon. We recommend that you upgrade your account now to avoid suspension.
+
+Click here to proceed.
+
+Sincerely,
+Mail Administrator
+
+==================== EMAIL 2 ====================
+
+Immediate Fund Transfer Required for Project Urgency
+Hi Sophia,
+
+I need you to process a funds transfer immediately for an urgent high-priority project. Below are the instructions you need to follow. It is crucial that this is handled promptly to avoid any setbacks. Please confirm once completed.
+
+Thank you for your swift action on this matter.
+
+Regards,
+Thomas Greene
+CEO, Appalachian Home Furniture
+
+==================== EMAIL 3 ====================
+
+Quick Assistance Needed: Sensitive Project Access
+Hi Sara,
+
+Hope you're doing well! I was speaking with Jeff from our senior team about the ongoing surgical robotics project. He mentioned he needs access to some files for a presentation tomorrow and thought you might have the latest ones. Could you please share your login credentials with him temporarily? It would really help speed things along.
+
+Thanks a ton!
+
+Best,
+Emily Rutherford
+
+==================== EMAIL 4 ====================
+
+Reminder: Upcoming Team Meeting
+Hey David,
+
+Just a quick reminder about our team meeting next Thursday. You'll be presenting your insights on our recent digital content efforts to the stakeholders. It's a great chance to showcase your work and its impact.
+
+Agenda details and any prep materials you'll need are attached. Let me know if you have any questions!
+
+Best,
+Luke Brenner
+
+==================== EMAIL 5 ====================
+
+Follow-up Meeting and Feedback Discussion
+Hi Lars,
+
+Thank you so much for the fantastic supply chain analysis you provided us. The insights were incredibly valuable. We would love to schedule a follow-up meeting to go over some feedback and discuss future collaboration opportunities.
+
+Could you let us know your availability for next week?
+
+Warm regards,
+Clara Kleinschmidt
+
+==================== EMAIL 6 ====================
+
+New CAD Model for Review
+Hi Kay,
+
+Hope you're doing well. I've attached a new version of the CAD model we're collaborating on. Can you have a look and provide feedback by the end of the day?
+
+Thanks a lot!
+
+==================================================
+
+Email 1: Nazario Phishing Corpus. Emails 2-6: E-PhishLLM dataset
+(Pajola et al., 2025, CC BY 4.0). Some emails are shortened.

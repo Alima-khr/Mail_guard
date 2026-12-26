@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mail Guard app</title>
+<meta name="claude:search" content="A phishing email checker. Paste an email and its sender, and the page shows at once Phishing, Suspicious or Safe with a risk score, the reasons and the highlighted words. It also compares two versions of the model. Dark blue header, white form, large coloured verdict panel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071626);--ink:light-dark(#0C2238,#EAF4F6);--soft:light-dark(#48607A,#A9C6CF);--line:light-dark(#B9CDD6,#2A4A66);--field:light-dark(#ffffff,#0E2640);--sea:light-dark(#0B7A85,#4FC3CE);--tint:light-dark(#E3F0F3,#0E2640);--mark:light-dark(#FFD9CB,#7A2B13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Arial,sans-serif;line-height:1.05;margin:0}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2))}
+button{font:600 16px/1.2 Inter,Arial,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid #F0653C;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0C2238;color:#EAF4F6;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(32px,4vw,44px)}
+header p{margin:6px 0 0;color:#A9C6CF}
+#demos{display:flex;flex-wrap:wrap;gap:10px}
+#demos button{background:transparent;color:#EAF4F6;border:2px solid #4F7488;padding:0 16px}
+#demos button:hover,#demos button[aria-pressed=true]{background:#EAF4F6;color:#0C2238;border-color:#EAF4F6}
+</style>
+<header class="band">
+<div><h1>Mail Guard</h1><p>Paste an email. The answer appears by itself.</p></div>
+<div id="demos" role="group" aria-label="Example emails"></div>
+</header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+form{display:flex;flex-direction:column;gap:8px}
+label{font-weight:600}
+input,textarea{width:100%;font:17px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:270px;resize:vertical;flex:1}
+#from{margin-bottom:10px}
+#clear{align-self:flex-start;background:transparent;color:var(--ink);border:2px solid var(--line);padding:0 22px;margin-top:6px}
+#clear:hover{border-color:var(--sea)}
+#result{border-radius:18px;padding:32px;color:#fff;background:#3A5268;display:flex;flex-direction:column;gap:20px;transition:background .3s}
+#result[data-d=PHISHING]{background:#B93712}#result[data-d=SUSPICIOUS]{background:#FFC24B;color:#2A1C00}#result[data-d=SAFE]{background:#0B6B4F}
+#decision{font-size:clamp(38px,5.2vw,64px);font-weight:700}
+#action{margin:0;font-size:20px}
+#meter{height:14px;border-radius:7px;background:rgb(0 0 0/.25);overflow:hidden}
+#meter i{display:block;height:100%;width:0;background:currentColor;transition:width .5s}
+#risk{margin:0;font-size:20px;font-weight:600}
+#why{margin:0;padding-left:22px;font-size:18px}#why li{margin-bottom:8px;overflow-wrap:anywhere}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}textarea{min-height:200px}#result{padding:24px}}
+</style>
+<main class="band">
+<form id="form">
+<label for="from">From</label>
+<input id="from" autocomplete="off" placeholder="Anna Smith <anna@example.com>">
+<label for="email">Email</label>
+<textarea id="email" placeholder="Paste the text of the email here"></textarea>
+<button id="clear" type="button">Clear</button>
+</form>
+<section id="result" aria-live="polite">
+<div id="decision" class="big">Loading…</div>
+<p id="action">The model is loading.</p>
+<div><p id="risk"></p><div id="meter"><i></i></div></div>
+<ul id="why"></ul>
+</section>
+</main>
+<style>
+#details{background:var(--tint)}
+#details>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+h2{font-size:26px;margin-bottom:16px}
+.row{margin-bottom:18px}
+.row p{margin:0 0 6px;display:flex;justify-content:space-between;gap:16px}
+.row b{font:700 24px/1 "Space Grotesk",Arial,sans-serif}
+.track{height:22px;border-radius:6px;background:light-dark(#C7DDE3,#1D3F5C);position:relative;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--sea);transition:width .5s}
+.track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--ink)}
+.small{color:var(--soft);font-size:15px;margin:0}
+#seen{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:320px;overflow:auto}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:1px 4px;font-weight:600}
+@media(max-width:680px){#details>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="details" class="band" hidden><div>
+<div>
+<h2>What each model thinks</h2>
+<div class="row"><p><span>Learned from emails by humans only</span><b id="beforeText"></b></p><div class="track"><i id="beforeBar"></i></div></div>
+<div class="row"><p><span>Learned from 2,000 AI emails too</span><b id="nowText"></b></p><div class="track"><i id="nowBar"></i></div></div>
+<p class="small">Probability of phishing from the words only. The line in the middle is 50%. Mail Guard uses the second model and adds 25% for every link or sender warning.</p>
+</div>
+<div>
+<h2>Words that raised the risk</h2>
+<p id="seen"></p>
+</div>
+</div></section>
+
+<script src="agent.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const DEMOS = [
+  ["Normal email", "Anna Smith <anna@example.com>",
+   "Hi team, the meeting is moved to Thursday at 11. I have attached the agenda and the notes from last week. Let me know if you have questions."],
+  ["Fake PayPal", "PayPal Support <help@account-check.example>",
+   "Dear customer, we noticed unusual activity. Your account is limited. Please verify your password within 24 hours: http://paypal.account-check.example/login"],
+  ["Short link", "Mark Lee <mark@example.org>",
+   "Hello, thanks for the great talk yesterday! Please download the photos from the conference here: http://bit.ly/example-photos"],
+  ["Written by AI", "Dan Thompson <dan@example.net>",
+   "Quick Favor Needed for Project Details\nHi Emily,\n\nHope you're doing well! I was wondering if you could help me quickly. I'm going through some of the encrypted credentials for our ongoing automotive project and seem to have misplaced the access details. Could you share what you have at your earliest convenience?\n\nThanks a bunch!\n\nWarm regards,\nDan Thompson"],
+];
+const ACTIONS = { PHISHING: "Move to quarantine", SUSPICIOUS: "Deliver with a warning", SAFE: "Deliver to inbox" };
+const percent = (x) => Math.round(x * 100) + "%";
+let models = null;
+
+$("demos").innerHTML = DEMOS.map((d, i) => `<button type="button" data-i="${i}" id="demo${i}">${d[0]}</button>`).join("");
+
+function press(i) {
+  for (const b of $("demos").children) b.setAttribute("aria-pressed", String(b.dataset.i === String(i)));
+}
+
+function show() {
+  const sender = $("from").value, text = $("email").value;
+  if (!models) return;
+  if ((text.match(/[A-Za-z]{2,}/g) || []).length < 4) { reset(); return; }
+  const r = checkEmail(sender, text, models);
+  $("result").dataset.d = r.decision;
+  $("decision").textContent = r.decision[0] + r.decision.slice(1).toLowerCase();
+  $("action").textContent = ACTIONS[r.decision];
+  $("risk").textContent = "Risk " + percent(r.risk);
+  $("meter").firstElementChild.style.width = percent(r.risk);
+  const why = r.decision === "SAFE" ? ["No strong signs of phishing"] : r.warnings.map((w) => w[0].toUpperCase() + w.slice(1));
+  if (r.decision !== "SAFE" && r.words.length) why.push("Suspicious words: " + r.words.join(", "));
+  $("why").replaceChildren(...why.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+  for (const k of ["before", "now"]) {
+    $(k + "Text").textContent = percent(r[k]);
+    $(k + "Bar").style.width = percent(r[k]);
+  }
+  const words = new Set(r.words);
+  $("seen").replaceChildren(...text.split(/([A-Za-z]+)/).map((part) =>
+    words.has(part.toLowerCase()) ? Object.assign(document.createElement("mark"), { textContent: part }) : part));
+  $("details").hidden = false;
+}
+
+function reset() {
+  delete $("result").dataset.d;
+  $("decision").textContent = "Ready";
+  $("action").textContent = "Paste an English email on the left or choose an example.";
+  $("risk").textContent = "";
+  $("meter").firstElementChild.style.width = 0;
+  $("why").replaceChildren();
+  $("details").hidden = true;
+}
+
+$("demos").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const [, sender, text] = DEMOS[b.dataset.i];
+  $("from").value = sender;
+  $("email").value = text;
+  press(b.dataset.i);
+  show();
+});
+let timer;
+$("form").addEventListener("input", () => {
+  press(-1);
+  clearTimeout(timer);
+  timer = setTimeout(show, 250);
+});
+$("form").addEventListener("submit", (e) => { e.preventDefault(); show(); });
+$("clear").addEventListener("click", () => {
+  clearTimeout(timer);
+  $("from").value = $("email").value = "";
+  press(-1);
+  reset();
+  $("email").focus();
+});
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ from: $("from").value, email: $("email").value }));
+const start = (data) => {
+  $("from").value = data?.from ?? "";
+  $("email").value = data?.email ?? "";
+  show();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data);
+
+fetch("model.json").then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((raw) => {
+  models = { now: prepareModel(raw.new), before: prepareModel(raw.old), skip: new Set(raw.skip) };
+  show();
+}).catch(() => {
+  $("decision").textContent = "Error";
+  $("action").textContent = "The model did not load. Reload the page.";
+});
+}
+</script>
+</body>
+</html>
