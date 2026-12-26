@@ -4,5 +4,4 @@ results/model.joblib
 results/human_test.csv
 .vscode/
 .DS_Store
-data/human_emails.csv
 original_data/

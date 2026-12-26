@@ -25,25 +25,14 @@ An agent that finds phishing emails, chooses an action and explains its decision
 pip install -r requirements.txt
 ```
 
-**2. Get the emails written by humans.** They are messages of real people, so they are not stored in this repository. Create a folder `original_data` and put these files in it:
-
-- `Nazario.csv`, `Nigerian_Fraud.csv`, `SpamAssasin.csv`, `CEAS_08.csv`, `Enron.csv` from [Phishing-Email-Dataset](https://github.com/rokibulroni/Phishing-Email-Dataset)
-- `ephishLLM.json` from [e-phishGen](https://github.com/pajola/e-phishGen)
-
-Then run:
-
-```
-python 1_prepare_data.py
-```
-
-**3. Train the model and start the agent**
+**2. Train the model and start the agent**
 
 ```
 python 2_train_and_test.py
 python 3_agent.py
 ```
 
-Training takes about 20 seconds. The web app below works without steps 1-3.
+Training takes about 20 seconds. The web app below works without these steps.
 
 ### Web app
 
@@ -61,7 +50,7 @@ Then open http://localhost:8000 in a browser. The model was trained in Python, a
 | File | What it does |
 |---|---|
 | `text_cleaning.py` | cleans the text of an email |
-| `1_prepare_data.py` | builds the data files from the original datasets |
+| `1_prepare_data.py` | builds the data files from the original datasets (optional, the result is in `data`) |
 | `2_train_and_test.py` | trains the models, runs three experiments, saves charts |
 | `link_rules.py` | rules for links and senders |
 | `3_agent.py` | the agent in the terminal |
@@ -78,7 +67,7 @@ Then open http://localhost:8000 in a browser. The model was trained in Python, a
 
 ## Data
 
-- **Emails by humans** (not included): Nazario, Nigerian Fraud, SpamAssassin, CEAS 2008 and Enron, from [Phishing-Email-Dataset](https://github.com/rokibulroni/Phishing-Email-Dataset), CC BY-SA 4.0. The script selects emails, removes copies and shortens long ones.
+- **Emails by humans** (`data/human_emails.csv`): Nazario, Nigerian Fraud, SpamAssassin, CEAS 2008 and Enron, from [Phishing-Email-Dataset](https://github.com/rokibulroni/Phishing-Email-Dataset), CC BY-SA 4.0. Emails were selected, cleaned of copies and shortened.
 - **Emails by AI** (`data/ai_emails.csv`): E-PhishLLM from [e-phishGen](https://github.com/pajola/e-phishGen) (Pajola et al., 2025), CC BY 4.0. Only English emails, without copies.
 
 ## Author
