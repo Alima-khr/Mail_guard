@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mail Guard app</title>
-<meta name="claude:search" content="A phishing email checker. Paste an email and its sender, and the page shows at once Phishing, Suspicious or Safe with a risk score, the reasons and the highlighted words. It also compares two versions of the model. Dark blue header, white form, large coloured verdict panel.">
+<meta name="claude:search" content="A phishing email checker. Paste a whole email, and the page shows at once Phishing, Suspicious or Safe with a risk score, the reasons and the highlighted words. It also compares two versions of the model. Dark blue header, white form, large coloured verdict panel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -25,21 +25,21 @@ header h1{font-size:clamp(32px,4vw,44px)}
 header p{margin:6px 0 0;color:#A9C6CF}
 </style>
 <header class="band">
-<div><h1>Mail Guard</h1><p>Paste an email with the sender and the text. The answer appears by itself.</p></div>
+<div><h1>Mail Guard</h1><p>Paste the whole email. The answer appears by itself.</p></div>
 </header>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 form{display:flex;flex-direction:column;gap:8px}
 label{font-weight:600}
-input,textarea{width:100%;font:17px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
-textarea{min-height:270px;resize:vertical;flex:1}
-#from{margin-bottom:10px}
+textarea{width:100%;font:17px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:350px;resize:vertical;flex:1}
 #clear{align-self:flex-start;background:transparent;color:var(--ink);border:2px solid var(--line);padding:0 22px;margin-top:6px}
 #clear:hover{border-color:var(--sea)}
 #result{border-radius:18px;padding:32px;color:#fff;background:#3A5268;display:flex;flex-direction:column;gap:20px;transition:background .3s}
 #result[data-d=PHISHING]{background:#B93712}#result[data-d=SUSPICIOUS]{background:#FFC24B;color:#2A1C00}#result[data-d=SAFE]{background:#0B6B4F}
 #decision{font-size:clamp(38px,5.2vw,64px);font-weight:700}
 #action{margin:0;font-size:20px}
+#sender{margin:0;font-size:16px;overflow-wrap:anywhere}#sender:empty{display:none}
 #meter{height:14px;border-radius:7px;background:rgb(0 0 0/.25);overflow:hidden}
 #meter i{display:block;height:100%;width:0;background:currentColor;transition:width .5s}
 #risk{margin:0;font-size:20px;font-weight:600}
@@ -48,15 +48,14 @@ textarea{min-height:270px;resize:vertical;flex:1}
 </style>
 <main class="band">
 <form id="form">
-<label for="from">From</label>
-<input id="from" autocomplete="off" placeholder="Anna Smith <anna@example.com>">
 <label for="email">Email</label>
-<textarea id="email" placeholder="Paste the whole email here. Mail Guard will find the sender itself."></textarea>
+<textarea id="email" placeholder="Paste the whole email here, with the sender and the text"></textarea>
 <button id="clear" type="button">Clear</button>
 </form>
 <section id="result" aria-live="polite">
 <div id="decision" class="big">Loading…</div>
 <p id="action">The model is loading.</p>
+<p id="sender"></p>
 <div><p id="risk"></p><div id="meter"><i></i></div></div>
 <ul id="why"></ul>
 </section>
@@ -97,14 +96,34 @@ const ACTIONS = { PHISHING: "Move to quarantine", SUSPICIOUS: "Deliver with a wa
 const percent = (x) => Math.round(x * 100) + "%";
 let models = null;
 
+// Find the sender in the email and separate it from the text
+function readEmail(email) {
+  const body = [];
+  let sender = "", header = true;
+  for (const line of email.replace(/\r/g, "").trim().split("\n")) {
+    const text = line.trim();
+    if (header) {
+      const from = text.match(/^from:\s*(.+)$/i);
+      if (from || (!sender && /^[^<>]{0,60}<[^<>\s]+@[^<>\s]+>$/.test(text))) { sender = from ? from[1] : text; continue; }
+      if (/^(to|cc|date|sent|reply-to):/i.test(text) || (!text && !body.length)) continue;
+      const subject = text.match(/^subject:\s*(.*)$/i);
+      if (subject) { body.push(subject[1]); continue; }
+      header = false;
+    }
+    body.push(line);
+  }
+  return { sender, text: body.join("\n").trim() };
+}
+
 function show() {
-  const sender = $("from").value, text = $("email").value;
+  const { sender, text } = readEmail($("email").value);
   if (!models) return;
   if ((text.match(/[A-Za-z]{2,}/g) || []).length < 4) { reset(); return; }
   const r = checkEmail(sender, text, models);
   $("result").dataset.d = r.decision;
   $("decision").textContent = r.decision[0] + r.decision.slice(1).toLowerCase();
   $("action").textContent = ACTIONS[r.decision];
+  $("sender").textContent = sender ? "Sender: " + sender : "";
   $("risk").textContent = "Risk " + percent(r.risk);
   $("meter").firstElementChild.style.width = percent(r.risk);
   const why = r.decision === "SAFE" ? ["No strong signs of phishing"] : r.warnings.map((w) => w[0].toUpperCase() + w.slice(1));
@@ -124,36 +143,13 @@ function reset() {
   delete $("result").dataset.d;
   $("decision").textContent = "Ready";
   $("action").textContent = "Paste an English email on the left.";
-  $("risk").textContent = "";
+  $("risk").textContent = $("sender").textContent = "";
   $("meter").firstElementChild.style.width = 0;
   $("why").replaceChildren();
   $("details").hidden = true;
 }
 
-// If the pasted email has a sender line, move it to the From field
-function splitEmail() {
-  const lines = $("email").value.replace(/\r/g, "").trim().split("\n");
-  const body = [];
-  let sender = "", header = true;
-  for (const line of lines) {
-    const text = line.trim();
-    if (header) {
-      const from = text.match(/^from:\s*(.+)$/i);
-      if (from || (!sender && /^[^<>]{0,60}<[^<>\s]+@[^<>\s]+>$/.test(text))) { sender = from ? from[1] : text; continue; }
-      if (/^(to|cc|date|sent|reply-to):/i.test(text) || (!text && !body.length)) continue;
-      const subject = text.match(/^subject:\s*(.*)$/i);
-      if (subject) { body.push(subject[1]); continue; }
-      header = false;
-    }
-    body.push(line);
-  }
-  if (!sender) return;
-  $("from").value = sender;
-  $("email").value = body.join("\n").trim();
-}
-
 let timer;
-$("email").addEventListener("paste", () => setTimeout(() => { splitEmail(); show(); }));
 $("form").addEventListener("input", () => {
   clearTimeout(timer);
   timer = setTimeout(show, 250);
@@ -161,15 +157,14 @@ $("form").addEventListener("input", () => {
 $("form").addEventListener("submit", (e) => { e.preventDefault(); show(); });
 $("clear").addEventListener("click", () => {
   clearTimeout(timer);
-  $("from").value = $("email").value = "";
+  $("email").value = "";
   reset();
   $("email").focus();
 });
 
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ from: $("from").value, email: $("email").value }));
+hot?.snapshot?.(() => ({ email: $("email").value }));
 const start = (data) => {
-  $("from").value = data?.from ?? "";
   $("email").value = data?.email ?? "";
   show();
 };
