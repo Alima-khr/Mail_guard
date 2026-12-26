@@ -1,35 +1,38 @@
 ﻿MAIL GUARD: DEMO EMAILS
 
-Copy one email (without the line with the number) and paste it into the app.
+Copy one whole email, from the word "From" to the end, and paste it into the Email field.
 
 ==================== EMAIL 1 ====================
 
-Email termination notice
-Dear User,
+From: Luke Brenner <luke@example.com>
+Subject: Reminder: Upcoming Team Meeting
 
-Your e-mail will expire soon. We recommend that you upgrade your account now to avoid suspension.
+Hey David,
 
-Click here to proceed.
+Just a quick reminder about our team meeting next Thursday. You'll be presenting your insights on our recent digital content efforts to the stakeholders. It's a great chance to showcase your work and its impact.
 
-Sincerely,
-Mail Administrator
+Agenda details and any prep materials you'll need are attached. Let me know if you have any questions!
+
+Best,
+Luke Brenner
 
 ==================== EMAIL 2 ====================
 
-Immediate Fund Transfer Required for Project Urgency
-Hi Sophia,
+From: PayPal Support <help@account-check.example>
+Subject: Your account is limited
 
-I need you to process a funds transfer immediately for an urgent high-priority project. Below are the instructions you need to follow. It is crucial that this is handled promptly to avoid any setbacks. Please confirm once completed.
+Dear customer,
 
-Thank you for your swift action on this matter.
+We noticed unusual activity. Your account is limited. Please verify your password within 24 hours:
+http://paypal.account-check.example/login
 
-Regards,
-Thomas Greene
-CEO, Appalachian Home Furniture
+PayPal Support
 
 ==================== EMAIL 3 ====================
 
-Quick Assistance Needed: Sensitive Project Access
+From: Emily Rutherford <emily@example.net>
+Subject: Quick Assistance Needed: Sensitive Project Access
+
 Hi Sara,
 
 Hope you're doing well! I was speaking with Jeff from our senior team about the ongoing surgical robotics project. He mentioned he needs access to some files for a presentation tomorrow and thought you might have the latest ones. Could you please share your login credentials with him temporarily? It would really help speed things along.
@@ -41,31 +44,31 @@ Emily Rutherford
 
 ==================== EMAIL 4 ====================
 
-Reminder: Upcoming Team Meeting
-Hey David,
+From: Thomas Greene <ceo@example.org>
+Subject: Immediate Fund Transfer Required for Project Urgency
 
-Just a quick reminder about our team meeting next Thursday. You'll be presenting your insights on our recent digital content efforts to the stakeholders. It's a great chance to showcase your work and its impact.
+Hi Sophia,
 
-Agenda details and any prep materials you'll need are attached. Let me know if you have any questions!
+I need you to process a funds transfer immediately for an urgent high-priority project. Below are the instructions you need to follow. It is crucial that this is handled promptly to avoid any setbacks. Please confirm once completed.
 
-Best,
-Luke Brenner
+Thank you for your swift action on this matter.
+
+Regards,
+Thomas Greene
+CEO, Appalachian Home Furniture
 
 ==================== EMAIL 5 ====================
 
-Follow-up Meeting and Feedback Discussion
-Hi Lars,
+From: Mark Lee <mark@example.org>
+Subject: Photos
 
-Thank you so much for the fantastic supply chain analysis you provided us. The insights were incredibly valuable. We would love to schedule a follow-up meeting to go over some feedback and discuss future collaboration opportunities.
-
-Could you let us know your availability for next week?
-
-Warm regards,
-Clara Kleinschmidt
+Hello, thanks for the great talk yesterday! Please download the photos from the conference here: http://bit.ly/example-photos
 
 ==================== EMAIL 6 ====================
 
-New CAD Model for Review
+From: Alex Reed <alex@example.com>
+Subject: New CAD Model for Review
+
 Hi Kay,
 
 Hope you're doing well. I've attached a new version of the CAD model we're collaborating on. Can you have a look and provide feedback by the end of the day?
@@ -74,5 +77,5 @@ Thanks a lot!
 
 ==================================================
 
-Email 1: Nazario Phishing Corpus. Emails 2-6: E-PhishLLM dataset
-(Pajola et al., 2025, CC BY 4.0). Some emails are shortened.
+Emails 1, 3, 4 and 6: E-PhishLLM dataset (Pajola et al., 2025, CC BY 4.0),
+shortened, with example senders added. Emails 2 and 5 were written for this project.

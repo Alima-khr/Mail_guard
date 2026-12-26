@@ -47,7 +47,7 @@ Training takes about 20 seconds. The web app below works without steps 1-3.
 
 ### Web app
 
-The `app` folder has the same agent as a web page. Paste an email, and the answer appears by itself.
+The `app` folder has the same agent as a web page. Paste a whole email: the app finds the sender itself and shows the answer at once.
 
 ```
 cd app
