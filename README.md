@@ -2,6 +2,17 @@
 
 An agent that finds phishing emails, chooses an action and explains its decision.
 
+## Open the app
+
+**Open using this link: https://alima-khr.github.io/Mail_guard/app/**
+
+1. Open the link. Nothing needs to be installed.
+2. Copy one email from [Demo_emails.txt](app/Demo_emails.txt), from the word "From" to the end, or use your own English email.
+3. Paste it into the Email box. The app shows Safe, Suspicious or Phishing, the risk and the reasons.
+4. Press Clear before the next email.
+
+## About the project
+
 **Research question:** can a detector that learned only from phishing written by people catch phishing written by AI?
 
 **Answer:** only partly. It caught 96.5% of phishing by humans but 62.9% of phishing by AI. After 2,000 AI emails were added to the training data, it caught 93.5%.
@@ -38,6 +49,10 @@ Training takes about 20 seconds. The web app below works without these steps.
 
 The `app` folder has the same agent as a web page. Paste a whole email: the app finds the sender itself and shows the answer at once.
 
+Online: https://alima-khr.github.io/Mail_guard/app/
+
+To run it on your own computer:
+
 ```
 cd app
 python -m http.server
@@ -73,7 +88,3 @@ Then open http://localhost:8000 in a browser. The model was trained in Python, a
 ## Author
 
 Alima Omarova, Khazar University, 2026
-
-
-https://alima-khr.github.io/Mail_guard/app/
-Open using this link
